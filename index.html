@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrés CG | Portafolio Creativo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --red:#6D0303;
+      --red-dahlia:#D30303;
+      --macaroon:#B38F6F;
+      --egret:#F9F6E1;
+      --black:#060606;
+      --white:#ffffff;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:var(--black);
+      color:var(--egret);
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:90%;
+      max-width:1400px;
+      margin:auto;
+    }
+
+    section{
+      padding:120px 0;
+      position:relative;
+    }
+
+    .section-title{
+      font-family:'Anton',sans-serif;
+      font-size:4rem;
+      line-height:1;
+      margin-bottom:20px;
+      letter-spacing:2px;
+    }
+
+    .section-subtitle{
+      color:var(--macaroon);
+      text-transform:uppercase;
+      letter-spacing:3px;
+      margin-bottom:10px;
+      font-weight:700;
+    }
+
+    /* NAV */
+
+    header{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:999;
+      backdrop-filter:blur(20px);
+      background:rgba(0,0,0,.7);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    nav{
+      height:90px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .logo{
+      width:140px;
+    }
+
+    .menu{
+      display:flex;
+      gap:40px;
+      align-items:center;
+    }
+
+    .menu a{
+      font-size:.95rem;
+      text-transform:uppercase;
+      font-weight:600;
+      transition:.3s;
+    }
+
+    .menu a:hover{
+      color:var(--macaroon);
+    }
+
+    .btn{
+      background:linear-gradient(135deg,var(--red),#a11313);
+      padding:15px 28px;
+      border-radius:14px;
+      font-weight:700;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      transition:.4s;
+      box-shadow:0 10px 30px rgba(109,3,3,.4);
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      background:
+      radial-gradient(circle at top right, rgba(109,3,3,.35), transparent 30%),
+      linear-gradient(to bottom, #000000 0%, #0a0a0a 100%);
+    }
+
+    .hero-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      align-items:center;
+      gap:40px;
+    }
+
+    .hero-text h1{
+      font-family:'Anton',sans-serif;
+      font-size:7rem;
+      line-height:.95;
+      margin:20px 0;
+    }
+
+    .hero-text h1 span{
+      color:var(--red);
+    }
+
+    .hero-text p{
+      font-size:1.1rem;
+      line-height:1.8;
+      color:#d8d8d8;
+      max-width:600px;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .secondary-btn{
+      border:1px solid rgba(255,255,255,.2);
+      padding:15px 28px;
+      border-radius:14px;
+      transition:.3s;
+    }
+
+    .secondary-btn:hover{
+      background:rgba(255,255,255,.05);
+    }
+
+    .hero-image{
+      position:relative;
+      animation:float 5s ease-in-out infinite;
+    }
+
+    .hero-image::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:radial-gradient(circle,var(--red),transparent 60%);
+      filter:blur(120px);
+      opacity:.35;
+      z-index:-1;
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-20px);}
+    }
+
+    /* CARDS */
+
+    .grid{
+      display:grid;
+      gap:25px;
+    }
+
+    .services-grid{
+      grid-template-columns:repeat(4,1fr);
+    }
+
+    .card{
+      background:linear-gradient(180deg,#111,#090909);
+      border:1px solid rgba(255,255,255,.08);
+      padding:35px;
+      border-radius:25px;
+      transition:.4s;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(109,3,3,.4), transparent);
+      opacity:0;
+      transition:.4s;
+    }
+
+    .card:hover::before{
+      opacity:1;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:rgba(255,255,255,.2);
+    }
+
+    .card i{
+      width:45px;
+      height:45px;
+      color:var(--macaroon);
+      margin-bottom:25px;
+    }
+
+    .card h3{
+      font-size:1.4rem;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#cfcfcf;
+      line-height:1.7;
+    }
+
+    /* ABOUT */
+
+    .about{
+      background:#090909;
+    }
+
+    .about-content{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .about-image{
+      position:relative;
+    }
+
+    .about-image img{
+      border-radius:30px;
+    }
+
+    .about-image::after{
+      content:"";
+      position:absolute;
+      width:100%;
+      height:100%;
+      border:2px solid var(--red);
+      left:20px;
+      top:20px;
+      border-radius:30px;
+      z-index:-1;
+    }
+
+    /* NEW RESTRUCTURED PORTFOLIO SECTION */
+
+    .portfolio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .portfolio-showcase {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .pdf-viewer-box {
+      background: #0b0b0b;
+      border-radius: 30px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    }
+
+    .pdf-container {
+      width: 100%;
+      height: 650px;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .pdf-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .brand-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .spec-card {
+      background: linear-gradient(135deg, #0f0f0f, #070707);
+      border-left: 4px solid var(--red);
+      padding: 30px;
+      border-radius: 0 20px 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.03);
+      border-right: 1px solid rgba(255,255,255,0.03);
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .spec-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+    }
+
+    .spec-card p {
+      color: #b0b0b0;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .swatch {
+      padding: 20px 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .swatch.red { background: var(--red-dahlia); color: var(--white); }
+    .swatch.macaroon { background: var(--macaroon); color: var(--black); }
+    .swatch.egret { background: var(--egret); color: var(--black); }
+
+    .swatch span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    /* PROCESS */
+
+    .timeline{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:30px;
+    }
+
+    .step{
+      background:#0d0d0d;
+      border-radius:25px;
+      padding:35px;
+      border-top:4px solid var(--red);
+    }
+
+    .step span{
+      font-size:4rem;
+      font-family:'Anton',sans-serif;
+      color:rgba(255,255,255,.08);
+    }
+
+    /* SKILLS */
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:20px;
+    }
+
+    .skill{
+      background:linear-gradient(135deg,#101010,#1a1a1a);
+      border-radius:20px;
+      padding:35px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,.06);
+      transition:.4s;
+    }
+
+    .skill:hover{
+      background:linear-gradient(135deg,var(--red),#180000);
+    }
+
+    .skill h4{
+      margin-top:15px;
+    }
+
+    /* INSTAGRAM SECTION */
+
+    .instagram-section {
+      background: linear-gradient(180deg, #060606 0%, #0d0d0d 100%);
+      overflow: hidden;
+    }
+
+    .insta-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .insta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .insta-post {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .insta-post img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(109, 3, 3, 0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      color: var(--egret);
+    }
+
+    .insta-post:hover img {
+      transform: scale(1.1);
+    }
+
+    .insta-post:hover .insta-overlay {
+      opacity: 1;
+    }
+
+    /* CONTACT */
+
+    .contact-box{
+      background:linear-gradient(135deg,#120000,#080808);
+      border-radius:35px;
+      padding:70px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    input,
+    textarea{
+      background:#111;
+      border:none;
+      padding:18px;
+      border-radius:14px;
+      color:white;
+      outline:none;
+      border:1px solid rgba(255,255,255,.05);
+    }
+
+    textarea{
+      min-height:180px;
+      resize:none;
+    }
+
+    /* FOOTER */
+
+    footer{
+      padding:60px 0;
+      border-top:1px solid rgba(255,255,255,.08);
+      background:#050505;
+    }
+
+    .footer-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .socials{
+      display:flex;
+      gap:15px;
+    }
+
+    .socials a{
+      width:45px;
+      height:45px;
+      background:#111;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition:.3s;
+    }
+
+    .socials a:hover{
+      background:var(--red);
+      transform:translateY(-5px);
+    }
+
+    /* MOBILE */
+
+    @media(max-width:1200px){
+      .hero-text h1{ font-size:5rem; }
+      .services-grid, .timeline, .skills-grid { grid-template-columns:repeat(2,1fr); }
+      .portfolio-showcase { grid-template-columns: 1fr; }
+    }
+
+    @media(max-width:900px){
+      .hero-content, .about-content, .contact-box, .insta-wrapper{ grid-template-columns:1fr; }
+      .hero{ text-align:center; padding-top:120px; }
+      .hero-buttons{ justify-content:center; }
+      .menu{ position:absolute; top:90px; left:0; width:100%; background:#090909; flex-direction:column; padding:40px; display:none; }
+      .menu.active{ display:flex; }
+      .mobile-btn{ display:block; }
+      .section-title{ font-size:3rem; }
+      .portfolio-header { flex-direction: column; align-items: flex-start; gap: 15px; }
+      .pdf-container { height: 500px; }
+    }
+
+    @media(max-width:600px){
+      .services-grid, .timeline, .skills-grid, .insta-grid{ grid-template-columns:1fr; }
+      .insta-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-text h1{ font-size:3.5rem; }
+      .contact-box{ padding:35px; }
+      .section-title{ font-size:2.5rem; }
+      .hero{ min-height:auto; padding-bottom:80px; }
+      .pdf-container { height: 400px; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+
+        <img src="logo-andres.png" class="logo" alt="logo">
+
+        <div class="menu" id="menu">
+          <a href="#inicio">Inicio</a>
+          <a href="#sobre">Sobre mí</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#skills">Skills</a>
+          <a href="#contacto">Contacto</a>
+
+          <a href="#contacto" class="btn">
+            Hablemos
+          </a>
+        </div>
+
+        <div class="mobile-btn" id="mobile-btn">
+          <i data-feather="menu"></i>
+        </div>
+
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+
+    <div class="container hero-content">
+
+      <div class="hero-text" data-aos="fade-right">
+
+        <div class="section-subtitle">
+          Diseño & soluciones digitales
+        </div>
+
+        <h1>
+          CREATIVIDAD
+          <span>QUE TRANSFORMA</span>
+        </h1>
+
+        <p>
+          Diseño experiencias visuales modernas, branding estratégico y contenido digital cinematográfico que eleva marcas y conecta con personas.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#portafolio" class="btn">
+            Ver Portafolio
+          </a>
+
+          <a href="#sobre" class="secondary-btn">
+            Sobre mí
+          </a>
+        </div>
+
+      </div>
+
+      <div class="hero-image" data-aos="fade-left">
+        <img src="logo-andres.png" alt="">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="about" id="sobre">
+
+    <div class="container about-content">
+
+      <div class="about-image" data-aos="zoom-in">
+        <img src="logo-andres.png" alt="">
+      </div>
+
+      <div data-aos="fade-up">
+
+        <div class="section-subtitle">
+          Sobre mí
+        </div>
+
+        <h2 class="section-title">
+          DISEÑO CON IDENTIDAD
+        </h2>
+
+        <p style="line-height:2;color:#d5d5d5;">
+          Soy Andrés CG, diseñador y creador digital enfocado en branding, diseño web y contenido visual de alto impacto. Mi objetivo es crear experiencias visuales modernas y memorables que transmitan personalidad, innovación y calidad premium.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="servicios">
+
+    <div class="container">
+
+      <div class="section-subtitle">
+        Servicios
+      </div>
+
+      <h2 class="section-title">
+        LO QUE HAGO
+      </h2>
+
+      <div class="grid services-grid">
+
+        <div class="card" data-aos="fade-up">
+          <i data-feather="monitor"></i>
+          <h3>Diseño Web</h3>
+          <p>
+            Sitios modernos, rápidos y totalmente responsivos para cualquier dispositivo.
+          </p>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="100">
+          <i data-feather="pen-tool"></i>
+          <h3>Diseño Gráfico</h3>
+          <p>
+            Identidad visual, piezas gráficas y contenido profesional para redes.
+          </p>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="200">
+          <i data-feather="film"></i>
+          <h3>Contenido Digital</h3>
+          <p>
+            Motion graphics, edición de video y contenido visual dinámico.
+          </p>
+        </div>
+
+        <div class="card" data-aos="fade-up" data-aos-delay="300">
+          <i data-feather="code"></i>
+          <h3>Desarrollo</h3>
+          <p>
+            Soluciones personalizadas enfocadas en experiencia y conversión.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="portafolio">
+
+    <div class="container">
+
+      <div class="portfolio-header">
+        <div>
+          <div class="section-subtitle">
+            Book Creativo Oficial
+          </div>
+          <h2 class="section-title">
+            MANUAL DE MARCA — ANDRÉS CG
+          </h2>
+        </div>
+        <a href="manualdemarca-andres-cg.pdf" download class="btn">
+  <i data-feather="download"></i> Descargar PDF Original
+</a></a>data-aos="fade-left">
+          <i data-feather="download"></i> Descargar PDF Original
+        </a>
+      </div>
+
+      <div class="portfolio-showcase">
+        
+        <div class="pdf-viewer-box" data-aos="fade-right">
+          <div class="pdf-container">
+            <iframe src="MANUAL DE MARCA ANDRES CASTEKLLANOS.pdf#toolbar=0" title="Manual de Marca Andrés CG"></iframe>
+          </div>
+        </div>
+
+        <div class="brand-specs" data-aos="fade-left">
+          
+          <div class="spec-card">
+            <h3>01. Concepto e Introducción</h3>
+            <p>
+              ANDRÉS CG nace como una marca personal enfocada en la creatividad visual, la identidad fuerte y la comunicación con carácter. La presencia simbólica del <strong>escorpión</strong> otorga una estética moderna, impactante y llena de intensidad.
+            </p>
+          </div>
+
+          <div class="spec-card">
+            <h3>02. Paleta Cromática Elegante</h3>
+            <p>
+              Una combinación sofisticada de tonos oscuros y profundos diseñada para mantener una presencia premium y una atmósfera cinematográfica en medios digitales e impresos:
+            </p>
+            <div class="color-swatches">
+              <div class="swatch red">Red Dahlia<span>#D30303</span></div>
+              <div class="swatch macaroon">Macaroon<span>#B38F6F</span></div>
+              <div class="swatch egret">Egret<span>#F9F6E1</span></div>
+            </div>
+          </div>
+
+          <div class="spec-card">
+            <h3>03. Coherencia & Aplicación</h3>
+            <p>
+              El sistema gráfico contempla variaciones responsivas del imagotipo, áreas de respeto estrictas, así como guías de positivo, negativo y usos incorrectos para garantizar un reconocimiento impecable en cualquier formato o mockup.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="container">
+
+      <div class="section-subtitle">
+        Workflow
+      </div>
+
+      <h2 class="section-title">
+        PROCESO CREATIVO
+      </h2>
+
+      <div class="timeline">
+
+        <div class="step" data-aos="fade-up">
+          <span>01</span>
+          <h3>Brief</h3>
+          <p>Analizamos objetivos y necesidades.</p>
+        </div>
+
+        <div class="step" data-aos="fade-up" data-aos-delay="100">
+          <span>02</span>
+          <h3>Concepto</h3>
+          <p>Construcción visual estratégica.</p>
+        </div>
+
+        <div class="step" data-aos="fade-up" data-aos-delay="200">
+          <span>03</span>
+          <h3>Diseño</h3>
+          <p>Producción visual y experiencia premium.</p>
+        </div>
+
+        <div class="step" data-aos="fade-up" data-aos-delay="300">
+          <span>04</span>
+          <h3>Entrega</h3>
+          <p>Optimización final y lanzamiento.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="skills">
+
+    <div class="container">
+
+      <div class="section-subtitle">
+        Herramientas
+      </div>
+
+      <h2 class="section-title">
+        SKILLS & SOFTWARE
+      </h2>
+
+      <div class="skills-grid">
+
+        <div class="skill">
+          <h4>Photoshop</h4>
+        </div>
+
+        <div class="skill">
+          <h4>Illustrator</h4>
+        </div>
+
+        <div class="skill">
+          <h4>Figma</h4>
+        </div>
+
+        <div class="skill">
+          <h4>After Effects</h4>
+        </div>
+
+        <div class="skill">
+          <h4>Premiere Pro</h4>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="instagram-section">
+    <div class="container">
+      <div class="insta-wrapper">
+        
+        <div class="insta-info" data-aos="fade-right">
+          <div class="section-subtitle">Cultura Visual</div>
+          <h2 class="section-title">CONECTA EN INSTAGRAM</h2>
+          <p style="line-height:1.8; color:#cfcfcf; margin-bottom: 30px;">
+            Comparto procesos creativos, fragmentos de proyectos cinematográficos, tips de branding y el detrás de escena de mi día a día como creador digital. ¡Forma parte de la comunidad!
+          </p>
+          <a href="https://instagram.com/" target="_blank" class="btn">
+            <i data-feather="instagram"></i> Seguir @AndresCG
+          </a>
+        </div>
+
+        <div class="insta-grid" data-aos="fade-left">
+          
+          <div class="insta-post">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=600&auto=format&fit=crop" alt="Tech & Design">
+            <a href="https://instagram.com/" target="_blank" class="insta-overlay">
+              <i data-feather="heart"></i>
+            </a>
+          </div>
+
+          <div class="insta-post">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop" alt="Abstract Brand">
+            <a href="https://instagram.com/" target="_blank" class="insta-overlay">
+              <i data-feather="heart"></i>
+            </a>
+          </div>
+
+          <div class="insta-post">
+            <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?q=80&w=600&auto=format&fit=crop" alt="Visual Identity">
+            <a href="https://instagram.com/" target="_blank" class="insta-overlay">
+              <i data-feather="heart"></i>
+            </a>
+          </div>
+
+          <div class="insta-post">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=600&auto=format&fit=crop" alt="Cinematic Content">
+            <a href="https://instagram.com/" target="_blank" class="insta-overlay">
+              <i data-feather="heart"></i>
+            </a>
+          </div>
+
+          <div class="insta-post">
+            <img src="https://images.unsplash.com/photo-1603123853880-a92fafb7809f?q=80&w=600&auto=format&fit=crop" alt="Identity Tone">
+            <a href="https://instagram.com/" target="_blank" class="insta-overlay">
+              <i data-feather="heart"></i>
+            </a>
+          </div>
+
+          <div class="insta-post">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?q=80&w=600&auto=format&fit=crop" alt="Creative Workspace">
+            <a href="https://instagram.com/" target="_blank" class="insta-overlay">
+              <i data-feather="heart"></i>
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+
+    <div class="container">
+
+      <div class="contact-box">
+
+        <div>
+
+          <div class="section-subtitle">
+            Contacto
+          </div>
+
+          <h2 class="section-title">
+            HABLEMOS DE TU PROYECTO
+          </h2>
+
+          <p style="line-height:2;color:#d0d0d0;">
+            ¿Tienes una idea o marca que quieras potenciar? Escríbeme y creemos algo increíble juntos.
+          </p>
+
+        </div>
+
+        <form>
+
+          <input type="text" placeholder="Nombre">
+          <input type="email" placeholder="Correo">
+          <textarea placeholder="Cuéntame sobre tu proyecto"></textarea>
+
+          <button class="btn" type="submit">
+            Enviar mensaje
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <div class="container footer-content">
+
+      <div>
+        © 2026 Andrés CG — Todos los derechos reservados.
+      </div>
+
+      <div class="socials">
+
+        <a href="#">
+          <i data-feather="instagram"></i>
+        </a>
+
+        <a href="#">
+          <i data-feather="dribbble"></i>
+        </a>
+
+        <a href="#">
+          <i data-feather="linkedin"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+
+    feather.replace();
+
+    AOS.init({
+      duration:1000,
+      once:true
+    });
+
+    const mobileBtn = document.getElementById('mobile-btn');
+    const menu = document.getElementById('menu');
+
+    mobileBtn.addEventListener('click',()=>{
+      menu.classList.toggle('active');
+    });
+
+  </script>
+
+</body>
+</html>
